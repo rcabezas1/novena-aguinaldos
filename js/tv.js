@@ -69,6 +69,13 @@ function mantenerPantallaEncendida() {
   setInterval(() => { if (document.visibilityState === "visible") { if (!candado) pedirCandado(); reproducir(); } }, 15000);
 }
 
+/* Verdadero si, en modo TV, el contenido ya no cabe sin scroll (lo usan los botones A+ / A-). */
+function desbordaTV() {
+  if (!document.documentElement.classList.contains("tv")) return false;
+  const main = document.querySelector("main");
+  return main.scrollHeight > main.clientHeight + 1;
+}
+
 function iniciarTV() {
   mantenerPantallaEncendida();
   const html = document.documentElement;
@@ -87,6 +94,9 @@ function iniciarTV() {
 
   /* En modo TV no hay scroll: se reduce la letra hasta que todo el contenido quepa. */
   function ajustar() {
+    const mas = document.getElementById("mas");
+    mas.removeAttribute("aria-disabled");
+    mas.style.opacity = "";
     html.style.removeProperty("--tvfs");
     if (!html.classList.contains("tv")) return;
     const main = document.querySelector("main");
