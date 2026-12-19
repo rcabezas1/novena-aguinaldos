@@ -1,6 +1,10 @@
-/* Animación de nieve del encabezado (se desactiva si el usuario reduce el movimiento). */
+/* Animación de nieve de la página de bienvenida (se desactiva si el usuario reduce el movimiento). */
+
+let cuadroNieve = 0, alAjustar = null;
 
 function nieve() {
+  cancelAnimationFrame(cuadroNieve);
+  if (alAjustar) window.removeEventListener("resize", alAjustar);
   const c = document.getElementById("nieve");
   const ctx = c.getContext("2d");
   let w, h, copos = [];
@@ -20,9 +24,10 @@ function nieve() {
       f.y += f.v; f.x += Math.sin(f.y / 30) * 0.3;
       if (f.y > h) { f.y = -4; f.x = Math.random() * w; }
     });
-    requestAnimationFrame(animar);
+    cuadroNieve = requestAnimationFrame(animar);
   }
   ajustar();
+  alAjustar = ajustar;
   window.addEventListener("resize", ajustar);
   if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) animar();
 }
