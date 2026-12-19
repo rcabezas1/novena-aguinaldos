@@ -1,6 +1,8 @@
 /* Navegación entre páginas: botones Anterior/Siguiente, índice, flechas del teclado
    y dirección (#/maria) para poder compartir o volver atrás con el navegador. */
 
+/* Subir este número al cambiar archivos, para que los navegadores no usen copias viejas. */
+const VERSION = "5";
 const htmlEnCache = {};
 let PAGINAS = [];
 let HOY = 1;
@@ -8,7 +10,7 @@ let ultimaSolicitud = 0;
 
 async function traerHtml(archivo) {
   if (!htmlEnCache[archivo]) {
-    const r = await fetch(`secciones/${archivo}.html`);
+    const r = await fetch(`secciones/${archivo}.html?v=${VERSION}`);
     if (!r.ok) throw new Error(`No se pudo cargar secciones/${archivo}.html`);
     htmlEnCache[archivo] = await r.text();
   }
