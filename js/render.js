@@ -36,6 +36,8 @@ function rellenarBienvenida(pagina, cont) {
   cont.querySelector("#hoy").textContent =
     `Hoy es ${DIAS[ahora.getDay()]} ${ahora.getDate()} de ${MESES[ahora.getMonth()]} · Día ${ORDINALES[hoy - 1]} de la novena`;
   nieve();
+  const comenzar = cont.querySelector(".comenzar");
+  if (comenzar) comenzar.focus({ preventScroll: true });
 }
 
 function rellenarPagina(pagina, cont, hoy) {
