@@ -3,7 +3,7 @@
 Página web estática (solo HTML, CSS y JavaScript) con la novena de aguinaldos del 16 al 24 de diciembre.
 Muestra únicamente la consideración del día según la fecha del dispositivo y permite navegar página por página.
 
-Publicada en: https://rcabezas1.github.io/novena/
+Publicada en: https://rcabezas1.github.io/novena-aguinaldos/
 
 ## Páginas (19)
 
