@@ -30,8 +30,17 @@ function rellenarVillancicos(pagina, cont) {
   cont.querySelector("[data-vacio]").hidden = VILLANCICOS.length > 0;
 }
 
+function rellenarBienvenida(pagina, cont) {
+  const ahora = new Date();
+  const hoy = diaDeLaNovena(ahora);
+  cont.querySelector("#hoy").textContent =
+    `Hoy es ${DIAS[ahora.getDay()]} ${ahora.getDate()} de ${MESES[ahora.getMonth()]} · Día ${ORDINALES[hoy - 1]} de la novena`;
+  nieve();
+}
+
 function rellenarPagina(pagina, cont, hoy) {
-  if (pagina.archivo === "consideracion") rellenarConsideracion(pagina, cont, hoy);
+  if (pagina.archivo === "bienvenida") rellenarBienvenida(pagina, cont);
+  else if (pagina.archivo === "consideracion") rellenarConsideracion(pagina, cont, hoy);
   else if (pagina.archivo === "gozo") rellenarGozo(pagina, cont);
   else if (pagina.archivo === "villancicos") rellenarVillancicos(pagina, cont);
   else rellenarOracion(pagina, cont);
