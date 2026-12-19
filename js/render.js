@@ -21,7 +21,6 @@ function rellenarConsideracion(pagina, cont, hoy) {
 
 function rellenarGozo(pagina, cont) {
   cont.querySelector("[data-num]").textContent = pagina.n;
-  cont.querySelector("[data-n]").textContent = pagina.n;
   cont.querySelector("[data-texto]").textContent = ASPIRACIONES[pagina.n - 1];
 }
 
