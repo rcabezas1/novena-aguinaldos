@@ -14,15 +14,6 @@
 html { font-size: 112.5%; -webkit-text-size-adjust: 100%; }
 body { margin: 0; background: var(--crema); color: var(--texto); font-family: Georgia, "Times New Roman", serif; line-height: 1.75; font-size: var(--tam, 1rem); }
 h1, h2, .etiqueta, .rezo, #hoy, .num { font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
-header { position: relative; overflow: hidden; background: var(--verde); color: #fff; text-align: center; padding: 56px 20px 40px; }
-header h1 { margin: 0; font-size: clamp(2.4rem, 8vw, 4rem); letter-spacing: 3px; text-transform: uppercase; color: #fff; }
-header .sub { font-family: "Brush Script MT", "Segoe Script", cursive; font-size: clamp(2rem, 7vw, 3.4rem); color: #0bb5ab; margin: 4px 0 12px; }
-header .linea { width: min(420px, 80%); height: 3px; margin: 10px auto 18px; background: var(--rojo); border-radius: 2px; }
-#hoy { margin: 0; font-size: 1.05rem; color: var(--turquesa-claro); line-height: 1.5; }
-.controles { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 14px; margin-top: 18px; position: relative; }
-.tam { display: flex; gap: 10px; }
-.controles button { border: 2px solid var(--turquesa-claro); background: transparent; color: #fff; border-radius: 10px; min-width: 52px; min-height: 44px; font-size: 1.05rem; font-weight: 700; cursor: pointer; font-family: inherit; }
-.controles button:focus-visible { outline: 3px solid var(--dorado); outline-offset: 2px; }
 #nieve { position: absolute; inset: 0; pointer-events: none; }
 main { max-width: 42rem; margin: 0 auto; padding: 8px 20px 60px; }
 section { margin: 40px 0 28px; text-align: center; }
@@ -65,3 +56,17 @@ footer .feliz { font-family: "Brush Script MT", "Segoe Script", cursive; font-si
 .pie-nav button:focus-visible { outline: 3px solid var(--dorado); outline-offset: 2px; }
 #progreso { flex: 0 0 auto; align-self: center; font-size: .9rem; padding: 0 4px; }
 @media (max-width: 420px) { .pie-nav .destino { display: none; } #progreso { font-size: .8rem; } }
+
+.barra { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; padding: 10px 14px; background: var(--verde); }
+.barra .tam { display: flex; gap: 10px; }
+.barra button { border: 2px solid var(--turquesa-claro); background: transparent; color: #fff; border-radius: 10px; min-width: 52px; min-height: 44px; font-size: 1.05rem; font-weight: 700; cursor: pointer; font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+.barra button:focus-visible { outline: 3px solid var(--dorado); outline-offset: 2px; }
+
+.portada { position: relative; overflow: hidden; background: var(--verde); color: #fff; border-radius: 18px; padding: 64px 20px 56px; }
+.portada > * { position: relative; }
+.portada #nieve { position: absolute; }
+.portada h1 { margin: 0; font-size: clamp(2.2rem, 9vw, 3.8rem); line-height: 1.15; letter-spacing: 2px; text-transform: uppercase; color: #fff; }
+.portada .linea { width: min(320px, 70%); height: 3px; margin: 22px auto; background: var(--rojo); border-radius: 2px; }
+.portada #hoy { margin: 0 0 30px; text-align: center; }
+.comenzar { display: inline-block; padding: 14px 30px; border: 2px solid var(--turquesa-claro); border-radius: 12px; color: #fff; text-decoration: none; font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-weight: 700; font-size: 1.1rem; }
+.comenzar:hover, .comenzar:focus-visible { background: var(--turquesa); outline: 3px solid var(--dorado); outline-offset: 2px; }
