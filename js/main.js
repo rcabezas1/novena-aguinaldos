@@ -4,4 +4,5 @@
   const hoy = diaDeLaNovena(new Date());
   iniciarTamano();
   iniciarNavegacion(construirPaginas(hoy), hoy);
+  iniciarTV();
 })();
