@@ -5,19 +5,20 @@ Muestra únicamente la consideración del día según la fecha del dispositivo y
 
 Publicada en: https://rcabezas1.github.io/novena/
 
-## Páginas (18)
+## Páginas (19)
 
-1. Oración para todos los días
-2. Consideración del día (1 al 9, según la fecha)
-3. Oración a la Santísima Virgen
-4. Oración a San José
-5. a 16. Gozos 1 al 12 (una página por cada uno, con su estribillo)
-17. Villancicos (próximamente)
-18. Oración al Niño Jesús
+1. Bienvenida (título "Novena de Aguinaldos" y fecha de hoy)
+2. Oración para todos los días
+3. Consideración del día (1 al 9, según la fecha)
+4. Oración a la Santísima Virgen
+5. Oración a San José
+6. a 17. Gozos 1 al 12 (una página por cada uno, con su estribillo)
+18. Villancicos (próximamente)
+19. Oración al Niño Jesús
 
 ## Navegación
 
-- Botones **Anterior / Siguiente** fijos abajo, con indicador "N de 18".
+- Botones **Anterior / Siguiente** fijos abajo, con indicador "N de 19".
 - Botón **Índice** con acceso directo a cada página y a cada gozo.
 - Teclado: flechas ← → y Esc para cerrar el índice.
 - Cada página tiene su dirección, por ejemplo `#/gozo-7`.
@@ -28,12 +29,12 @@ Publicada en: https://rcabezas1.github.io/novena/
 index.html            Estructura de la página (encabezado, índice, contenido, navegación)
 css/estilos.css       Todos los estilos
 secciones/            Un HTML por tipo de página
-  todos-los-dias.html, consideracion.html, maria.html, san-jose.html,
+  bienvenida.html, todos-los-dias.html, consideracion.html, maria.html, san-jose.html,
   gozo.html (plantilla de los 12 gozos), villancicos.html, nino-jesus.html
 js/
   datos/              Textos: oraciones.js, consideraciones.js, gozos.js, villancicos.js
   fecha.js            Calcula el día de la novena
-  paginas.js          Lista ordenada de las 18 páginas
+  paginas.js          Lista ordenada de las 19 páginas
   render.js           Rellena cada página con sus textos
   navegacion.js       Rutas, índice, anterior/siguiente, teclado
   nieve.js, tamano.js Nieve decorativa y tamaño de letra A−/A+
