@@ -1,4 +1,4 @@
-/* Carga el HTML de cada sección (carpeta secciones/) y lo rellena con los datos de js/datos/. */
+/* Rellena el HTML de una página (secciones/*.html) con los textos de js/datos/. */
 
 function esc(t) {
   return t.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
@@ -8,48 +8,31 @@ function parrafos(lista) {
   return lista.map(p => `<p>${esc(p)}</p>`).join("");
 }
 
-function seccion(id) {
-  return document.querySelector(`[data-seccion="${id}"]`);
+function rellenarOracion(pagina, cont) {
+  const o = ORACIONES[pagina.id];
+  cont.querySelector("[data-parrafos]").innerHTML = parrafos(o.parrafos);
+  cont.querySelector("[data-rezo]").textContent = o.rezo;
 }
 
-/* Trae secciones/<id>.html para cada <section data-seccion="<id>"> de index.html. */
-async function cargarSecciones() {
-  const destinos = [...document.querySelectorAll("[data-seccion]")];
-  await Promise.all(destinos.map(async destino => {
-    const r = await fetch(`secciones/${destino.dataset.seccion}.html`);
-    if (!r.ok) throw new Error(`No se pudo cargar secciones/${destino.dataset.seccion}.html`);
-    destino.innerHTML = await r.text();
-  }));
+function rellenarConsideracion(pagina, cont, hoy) {
+  cont.querySelector("[data-dia]").textContent = ORDINALES[hoy - 1];
+  cont.querySelector("[data-parrafos]").innerHTML = parrafos(CONSIDERACIONES[hoy - 1]);
 }
 
-function rellenarOracion(id) {
-  const o = ORACIONES[id];
-  const sec = seccion(id);
-  sec.querySelector("[data-parrafos]").innerHTML = parrafos(o.parrafos);
-  sec.querySelector("[data-rezo]").textContent = o.rezo;
+function rellenarGozo(pagina, cont) {
+  cont.querySelector("[data-n]").textContent = pagina.n;
+  cont.querySelector("[data-texto]").textContent = ASPIRACIONES[pagina.n - 1];
 }
 
-function rellenarConsideracion(dia) {
-  const sec = seccion("consideracion");
-  sec.querySelector("[data-dia]").textContent = ORDINALES[dia - 1];
-  sec.querySelector("[data-parrafos]").innerHTML = parrafos(CONSIDERACIONES[dia - 1]);
-}
-
-function rellenarGozos() {
-  const sec = seccion("gozos");
-  const molde = sec.querySelector("[data-molde]");
-  const lista = sec.querySelector("[data-lista]");
-  ASPIRACIONES.forEach((texto, i) => {
-    const gozo = molde.content.cloneNode(true);
-    gozo.querySelector(".num").textContent = i + 1;
-    gozo.querySelector("p").textContent = texto;
-    lista.appendChild(gozo);
-  });
-}
-
-function rellenarVillancicos() {
-  const sec = seccion("villancicos");
-  sec.querySelector("[data-lista]").innerHTML =
+function rellenarVillancicos(pagina, cont) {
+  cont.querySelector("[data-lista]").innerHTML =
     VILLANCICOS.map(p => `<p>${esc(p).replace(/\n/g, "<br>")}</p>`).join("");
-  sec.querySelector("[data-vacio]").hidden = VILLANCICOS.length > 0;
+  cont.querySelector("[data-vacio]").hidden = VILLANCICOS.length > 0;
+}
+
+function rellenarPagina(pagina, cont, hoy) {
+  if (pagina.archivo === "consideracion") rellenarConsideracion(pagina, cont, hoy);
+  else if (pagina.archivo === "gozo") rellenarGozo(pagina, cont);
+  else if (pagina.archivo === "villancicos") rellenarVillancicos(pagina, cont);
+  else rellenarOracion(pagina, cont);
 }
