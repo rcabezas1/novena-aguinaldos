@@ -92,19 +92,21 @@ function iniciarTV() {
     return esTelevisor || window.innerWidth >= 1600;
   }
 
-  /* En modo TV no hay scroll: se reduce la letra hasta que todo el contenido quepa. */
+    /* En modo TV no hay scroll: se busca la letra mas grande con la que todo el contenido cabe. */
   function ajustar() {
-    const mas = document.getElementById("mas");
-    mas.removeAttribute("aria-disabled");
-    mas.style.opacity = "";
-    html.style.removeProperty("--tvfs");
+    html.style.removeProperty("--tvm");
     if (!html.classList.contains("tv")) return;
     const main = document.querySelector("main");
-    let px = parseFloat(getComputedStyle(html).fontSize);
-    while (main.scrollHeight > main.clientHeight + 1 && px > 14) {
-      px -= 1;
-      html.style.setProperty("--tvfs", px + "px");
+    const cabe = px => {
+      html.style.setProperty("--tvm", px + "px");
+      return main.scrollHeight <= main.clientHeight + 1 && main.scrollWidth <= main.clientWidth + 1;
+    };
+    let min = 14, max = Math.max(min, Math.floor(window.innerWidth * 0.035));
+    while (min < max) {
+      const medio = Math.ceil((min + max) / 2);
+      if (cabe(medio)) min = medio; else max = medio - 1;
     }
+    html.style.setProperty("--tvm", min + "px");
   }
 
   function aplicar() {
