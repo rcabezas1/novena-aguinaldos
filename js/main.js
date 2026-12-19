@@ -1,6 +1,6 @@
-/* Punto de entrada: carga las secciones y las rellena con la fecha de hoy. */
+/* Punto de entrada: calcula el día de la novena y arranca la navegación. */
 
-(async function iniciar() {
+(function iniciar() {
   const ahora = new Date();
   const hoy = diaDeLaNovena(ahora);
 
@@ -9,21 +9,5 @@
 
   nieve();
   iniciarTamano();
-
-  try {
-    await cargarSecciones();
-  } catch (e) {
-    document.querySelector("main").innerHTML =
-      `<p class="aviso">No se pudieron cargar las secciones. Si abriste index.html con doble clic, ` +
-      `abre la página desde un servidor (por ejemplo GitHub Pages o <code>python -m http.server</code>).</p>`;
-    return;
-  }
-
-  rellenarOracion("todos-los-dias");
-  rellenarConsideracion(hoy);
-  rellenarOracion("maria");
-  rellenarOracion("san-jose");
-  rellenarGozos();
-  rellenarVillancicos();
-  rellenarOracion("nino-jesus");
+  iniciarNavegacion(construirPaginas(hoy), hoy);
 })();
