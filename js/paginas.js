@@ -6,6 +6,7 @@
 
 function construirPaginas(hoy) {
   const paginas = [
+    { id: "bienvenida", archivo: "bienvenida", titulo: "Bienvenida" },
     { id: "todos-los-dias", archivo: "todos-los-dias", titulo: "Oración para todos los días" },
     { id: "consideracion", archivo: "consideracion", titulo: `Consideración · Día ${ORDINALES[hoy - 1]}` },
     { id: "maria", archivo: "maria", titulo: "Oración a la Santísima Virgen" },
