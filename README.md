@@ -38,7 +38,9 @@ js/
   render.js           Rellena cada página con sus textos
   navegacion.js       Rutas, índice, anterior/siguiente, teclado
   nieve.js, tamano.js Nieve decorativa y tamaño de letra A−/A+
+  tv.js               Modo TV (letra grande, control remoto)
   main.js             Arranque
+img/qr.svg            Código QR con la URL de la novena
 ```
 
 ## Probar en local
@@ -55,3 +57,9 @@ y abrir http://localhost:8000. En GitHub Pages funciona directamente.
 
 - Textos de oraciones, consideraciones y gozos: `js/datos/`.
 - Para agregar villancicos: `js/datos/villancicos.js`.
+
+## Modo TV y QR
+
+- El modo TV se activa solo en televisores (por navegador) o pantallas de 2400 px o más; también con `?tv=1` (y se apaga con `?tv=0`) o con el botón «📺 Modo TV».
+- Navegación con el control remoto: flechas, OK/Enter (siguiente), Atrás (cierra el índice), canal +/− y teclas multimedia.
+- La página de bienvenida muestra un QR con la dirección de la app.
