@@ -14,27 +14,28 @@
   <div class="sub">de Aguinaldos</div>
   <div class="linea"></div>
   <p id="hoy"></p>
-  <div class="tam" role="group" aria-label="Tamaño de letra">
-    <button type="button" id="menos" aria-label="Letra más pequeña">A−</button>
-    <button type="button" id="mas" aria-label="Letra más grande">A+</button>
+  <div class="controles">
+    <button type="button" id="abrir-indice" aria-expanded="false" aria-controls="indice">☰ Índice</button>
+    <div class="tam" role="group" aria-label="Tamaño de letra">
+      <button type="button" id="menos" aria-label="Letra más pequeña">A−</button>
+      <button type="button" id="mas" aria-label="Letra más grande">A+</button>
+    </div>
   </div>
 </header>
 
+<nav id="indice" aria-label="Índice de la novena" hidden>
+  <ol id="lista-indice"></ol>
+</nav>
+
 <main>
-  <section id="todos-los-dias" data-seccion="todos-los-dias"></section>
-  <hr>
-  <section id="consideracion" data-seccion="consideracion"></section>
-  <hr>
-  <section id="maria" data-seccion="maria"></section>
-  <hr>
-  <section id="san-jose" data-seccion="san-jose"></section>
-  <hr>
-  <section id="gozos" data-seccion="gozos"></section>
-  <hr>
-  <section id="villancicos" data-seccion="villancicos"></section>
-  <hr>
-  <section id="nino-jesus" data-seccion="nino-jesus"></section>
+  <section id="pagina" aria-live="polite"></section>
 </main>
+
+<nav class="pie-nav" aria-label="Navegación entre páginas">
+  <button type="button" id="anterior"><span class="flecha">← Anterior</span><span class="destino"></span></button>
+  <span id="progreso"></span>
+  <button type="button" id="siguiente"><span class="flecha">Siguiente →</span><span class="destino"></span></button>
+</nav>
 
 <footer>
   <div class="feliz">Feliz Navidad</div>
@@ -46,6 +47,8 @@
 <script src="js/datos/villancicos.js"></script>
 <script src="js/fecha.js"></script>
 <script src="js/render.js"></script>
+<script src="js/paginas.js"></script>
+<script src="js/navegacion.js"></script>
 <script src="js/nieve.js"></script>
 <script src="js/tamano.js"></script>
 <script src="js/main.js"></script>
