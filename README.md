@@ -1,48 +1,56 @@
 # Novena de Aguinaldos
 
-Página hecha solo con HTML, CSS y JavaScript, sin dependencias. Muestra la consideración del día de la novena (16 al 24 de diciembre) según la fecha del sistema.
+Página web estática (solo HTML, CSS y JavaScript) con la novena de aguinaldos del 16 al 24 de diciembre.
+Muestra únicamente la consideración del día según la fecha del dispositivo y permite navegar página por página.
+
+Publicada en: https://rcabezas1.github.io/novena/
+
+## Páginas (18)
+
+1. Oración para todos los días
+2. Consideración del día (1 al 9, según la fecha)
+3. Oración a la Santísima Virgen
+4. Oración a San José
+5. a 16. Gozos 1 al 12 (una página por cada uno, con su estribillo)
+17. Villancicos (próximamente)
+18. Oración al Niño Jesús
+
+## Navegación
+
+- Botones **Anterior / Siguiente** fijos abajo, con indicador "N de 18".
+- Botón **Índice** con acceso directo a cada página y a cada gozo.
+- Teclado: flechas ← → y Esc para cerrar el índice.
+- Cada página tiene su dirección, por ejemplo `#/gozo-7`.
 
 ## Estructura
 
 ```
-index.html                 Esqueleto: encabezado y la lista de secciones en orden
-css/
-  estilos.css              Colores, tipografía y diseño
-secciones/                 Un HTML por sección
-  todos-los-dias.html
-  consideracion.html
-  maria.html
-  san-jose.html
-  gozos.html
-  villancicos.html
-  nino-jesus.html
+index.html            Estructura de la página (encabezado, índice, contenido, navegación)
+css/estilos.css       Todos los estilos
+secciones/            Un HTML por tipo de página
+  todos-los-dias.html, consideracion.html, maria.html, san-jose.html,
+  gozo.html (plantilla de los 12 gozos), villancicos.html, nino-jesus.html
 js/
-  datos/                   Los textos
-    oraciones.js           Oraciones: todos los días, Virgen, San José, Niño Jesús
-    consideraciones.js     Consideración de cada uno de los 9 días
-    gozos.js               Gozos (aspiraciones)
-    villancicos.js         Villancicos (agregar aquí los textos)
-  fecha.js                 Cálculo del día de la novena
-  render.js                Carga cada HTML de secciones/ y lo rellena con los textos
-  nieve.js                 Animación de nieve
-  tamano.js                Botones A− y A+
-  main.js                  Arranque
+  datos/              Textos: oraciones.js, consideraciones.js, gozos.js, villancicos.js
+  fecha.js            Calcula el día de la novena
+  paginas.js          Lista ordenada de las 18 páginas
+  render.js           Rellena cada página con sus textos
+  navegacion.js       Rutas, índice, anterior/siguiente, teclado
+  nieve.js, tamano.js Nieve decorativa y tamaño de letra A−/A+
+  main.js             Arranque
 ```
 
-## Cómo editar
+## Probar en local
 
-- Cambiar un texto: edita el archivo de `js/datos/` que corresponda.
-- Cambiar títulos o la estructura de una sección: edita su archivo en `secciones/`.
-- Agregar villancicos: pon cada párrafo o estrofa dentro de la lista de `js/datos/villancicos.js`.
-- Cambiar el orden de las secciones: reordena las líneas `<section data-seccion="...">` de `index.html`.
-- Agregar una sección: crea `secciones/<nombre>.html` y añade `<section data-seccion="<nombre>"></section>` en `index.html`.
-
-## Verla en tu computador
-
-Como las secciones se cargan con `fetch`, el doble clic sobre `index.html` no funciona. Desde esta carpeta ejecuta:
+Las secciones se cargan con `fetch`, por lo que hace falta un servidor:
 
 ```
-python -m http.server 8000
+python -m http.server
 ```
 
-y abre http://localhost:8000. En GitHub Pages funciona sin hacer nada.
+y abrir http://localhost:8000. En GitHub Pages funciona directamente.
+
+## Editar contenido
+
+- Textos de oraciones, consideraciones y gozos: `js/datos/`.
+- Para agregar villancicos: `js/datos/villancicos.js`.
