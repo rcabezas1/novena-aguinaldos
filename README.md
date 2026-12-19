@@ -13,8 +13,8 @@ Publicada en: https://rcabezas1.github.io/novena/
 4. Oración a la Santísima Virgen
 5. Oración a San José
 6. a 17. Gozos 1 al 12 (una página por cada uno, con su estribillo)
-18. Villancicos (próximamente)
-19. Oración al Niño Jesús
+18. Oración al Niño Jesús
+19. Villancicos (próximamente)
 
 ## Navegación
 
