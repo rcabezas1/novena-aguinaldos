@@ -79,50 +79,48 @@ footer .feliz { font-family: "Brush Script MT", "Segoe Script", cursive; font-si
 .portada .qr p { margin: 0; text-align: center; font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-size: .95rem; line-height: 1.4; color: var(--turquesa-claro); }
 .qr span { font-size: .8rem; opacity: .85; word-break: break-all; }
 
-/* Modo TV (pantallas grandes, a 3 metros): todo escala con la letra de html */
-html.tv { font-size: var(--tvfs, clamp(28px, 2.1vw, 90px)); }
-html.tv body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
-html.tv main { flex: 1 1 auto; min-height: 0; overflow: hidden; width: 100%; display: flex; flex-direction: column; }
-html.tv footer { display: none; }
-html.tv [data-parrafos] { column-count: 2; column-gap: 3rem; column-fill: balance; text-align: left; }
-html.tv [data-parrafos] p { break-inside: avoid-column; }
-html.tv .gozo-fila { display: flex; align-items: center; justify-content: center; gap: 3rem; }
-html.tv .gozo-fila .gozo { order: 1; flex: 1 1 auto; text-align: left; }
-html.tv .gozo-fila .gozo-texto { text-align: left; }
-html.tv .gozo-fila .gozo-texto::before { margin-left: 0; }
-html.tv .gozo-fila .estribillo { text-align: left; }
-html.tv .gozo-fila .num { order: 2; flex: 0 0 auto; margin: 0; width: 6rem; height: 6rem; font-size: 3.4rem; }
-html.tv body { line-height: 1.6; }
+/* Modo TV (pantallas grandes): la barra y el indice usan rem (letra fija);
+   el contenido usa em y su tamano lo calcula tv.js para que sea el mayor posible sin scroll. */
+html.tv { font-size: clamp(20px, 1.25vw, 52px); }
+html.tv body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; font-size: 1rem; line-height: 1.4; }
+html.tv footer, html.tv .tam { display: none; }
 html.tv *:focus-visible { outline: .16rem solid var(--dorado) !important; outline-offset: .15rem; }
-html.tv main { max-width: none; padding: .4rem 5vw; }
+html.tv main { flex: 1 1 auto; min-height: 0; overflow: hidden; width: 100%; max-width: none; padding: .2em 3vw; display: flex; flex-direction: column; font-size: var(--tvm, 40px); }
 html.tv section { margin: auto 0; }
-html.tv section h2 { font-size: 1.7rem; margin-bottom: .6rem; }
-html.tv .etiqueta { font-size: .65rem; padding: .15rem 1rem; margin-bottom: .8rem; }
-html.tv .amen { font-size: 2.2rem; }
-html.tv .rezo { font-size: .7rem; }
-html.tv .estribillo { font-size: 1.5rem; }
-html.tv .num { box-shadow: 0 0 0 .18rem var(--crema), 0 0 0 .3rem var(--turquesa); }
-html.tv .barra { padding: .5rem 3vw; gap: .6rem; }
-html.tv .barra button { min-width: 3rem; min-height: 2.4rem; font-size: .7rem; border-radius: .5rem; padding: 0 .7rem; }
-html.tv #indice { padding: .5rem 3vw 1rem; }
+html.tv section h2 { font-size: 1.5em; margin: 0 0 .25em; }
+html.tv section p { margin: 0 0 .6em; }
+html.tv .etiqueta { font-size: .55em; padding: .1em .9em; margin-bottom: .4em; }
+html.tv [data-parrafos] { column-count: 2; column-gap: 2em; column-fill: balance; text-align: left; }
+html.tv [data-parrafos] p { break-inside: avoid-column; }
+html.tv .amen { font-size: 1.8em; margin: .1em 0 .15em; }
+html.tv .rezo { font-size: .6em; padding: .3em 1em; }
+html.tv .estribillo { font-size: 1.3em; margin-top: .6em; text-align: left; }
+html.tv .gozo-fila { display: flex; align-items: center; justify-content: center; gap: 2em; }
+html.tv .gozo-fila .gozo { order: 1; flex: 1 1 auto; text-align: left; }
+html.tv .gozo-fila .gozo-texto { text-align: left; font-size: 1.1em; line-height: 1.5; margin-bottom: 0; }
+html.tv .gozo-fila .gozo-texto::before { margin: 0 0 .5em; width: 2em; }
+html.tv .gozo-fila .num { order: 2; flex: 0 0 auto; margin: 0; font-size: 2em; width: 2.4em; height: 2.4em; box-shadow: 0 0 0 .08em var(--crema), 0 0 0 .14em var(--turquesa); }
+html.tv .barra { padding: .3rem 3vw; gap: .6rem; }
+html.tv .barra button { min-width: 3rem; min-height: 2rem; font-size: .75rem; border-radius: .5rem; padding: 0 .8rem; }
+html.tv #indice { position: fixed; inset: 0; z-index: 30; overflow: auto; padding: 1rem 5vw; border: 0; }
 html.tv #indice ol { max-width: 60rem; }
-html.tv #indice a { padding: .5rem .4rem; font-size: .85rem; }
-html.tv .grupo-titulo { font-size: .85rem; padding: .5rem .4rem .2rem; }
+html.tv #indice a { padding: .4rem .4rem; font-size: .9rem; }
+html.tv .grupo-titulo { font-size: .9rem; padding: .4rem .4rem .2rem; }
 html.tv .grupo-enlaces { gap: .5rem; }
-html.tv #indice .grupo-enlaces a { width: 2.2rem; height: 2.2rem; font-size: .8rem; }
-html.tv .pie-nav { padding: .5rem 3vw; gap: .8rem; }
-html.tv .pie-nav button { min-height: 3.2rem; padding: .3rem 1rem; border-radius: .6rem; }
+html.tv #indice .grupo-enlaces a { width: 2.2rem; height: 2.2rem; font-size: .85rem; }
+html.tv .pie-nav { padding: .3rem 3vw; gap: .8rem; }
+html.tv .pie-nav button { min-height: 2.2rem; padding: .2rem 1rem; border-radius: .6rem; }
 html.tv .pie-nav .flecha { font-size: .8rem; }
-html.tv .pie-nav .destino { display: block; font-size: .5rem; }
-html.tv #progreso { font-size: .65rem; }
-html.tv .portada { display: grid; grid-template-columns: 1fr auto; column-gap: 2.5rem; align-items: center; padding: 1.8rem 2.2rem; border-radius: 1rem; }
+html.tv .pie-nav .destino { display: none; }
+html.tv #progreso { font-size: .7rem; }
+html.tv .portada { display: grid; grid-template-columns: 1fr auto; column-gap: 1.5em; align-items: center; padding: .8em 1.2em; border-radius: .6em; }
 html.tv .portada h1, html.tv .portada .linea, html.tv .portada #hoy, html.tv .portada .comenzar { grid-column: 1; }
-html.tv .portada .linea { margin: .8rem auto; }
+html.tv .portada .linea { margin: .4em auto; height: .08em; }
 html.tv .portada .comenzar { justify-self: center; }
 html.tv .portada .qr { grid-column: 2; grid-row: 1 / span 4; margin: 0; }
-html.tv .portada h1 { font-size: 2.1rem; }
-html.tv .portada #hoy { font-size: .8rem; margin-bottom: 1.2rem; }
-html.tv .comenzar { font-size: .85rem; padding: .5rem 1.6rem; border-radius: .6rem; }
-html.tv .qr img { width: 7rem; height: 7rem; padding: .4rem; border-radius: .5rem; }
-html.tv .portada .qr p { font-size: .55rem; }
-html.tv .qr span { font-size: .5rem; }
+html.tv .portada h1 { font-size: 1.6em; }
+html.tv .portada #hoy { font-size: .6em; margin-bottom: .6em; }
+html.tv .comenzar { font-size: .6em; padding: .4em 1.4em; border-radius: .6em; }
+html.tv .qr img { width: 5em; height: 5em; padding: .25em; border-radius: .3em; margin-bottom: .3em; }
+html.tv .portada .qr p { font-size: .38em; }
+html.tv .qr span { font-size: .85em; }
