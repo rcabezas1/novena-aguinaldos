@@ -60,6 +60,8 @@ y abrir http://localhost:8000. En GitHub Pages funciona directamente.
 
 ## Modo TV y QR
 
-- El modo TV se activa solo en televisores (por navegador) o pantallas de 2400 px o más; también con `?tv=1` (y se apaga con `?tv=0`) o con el botón «📺 Modo TV».
+- El modo TV se activa solo, según la pantalla: ancho de 1600 px o más, o un televisor conocido (Samsung, LG, Android TV, etc.). No hay botón; al cambiar el tamaño de la ventana se ajusta solo. Para probar: `?tv=1` (forzar) o `?tv=0` (apagar).
+- Sin scroll: el texto se reparte en dos columnas y la letra se reduce lo necesario para que todo se vea.
+- En los gozos el número queda a la derecha y el texto a la izquierda (solo en modo TV).
 - Navegación con el control remoto: flechas, OK/Enter (siguiente), Atrás (cierra el índice), canal +/− y teclas multimedia.
 - La página de bienvenida muestra un QR con la dirección de la app.
