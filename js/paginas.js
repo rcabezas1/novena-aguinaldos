@@ -16,8 +16,8 @@ function construirPaginas(hoy) {
     paginas.push({ id: `gozo-${i + 1}`, archivo: "gozo", titulo: `Gozo ${i + 1}`, grupo: "Gozos", n: i + 1 });
   });
   paginas.push(
-    { id: "villancicos", archivo: "villancicos", titulo: "Villancicos" },
-    { id: "nino-jesus", archivo: "nino-jesus", titulo: "Oración al Niño Jesús" }
+    { id: "nino-jesus", archivo: "nino-jesus", titulo: "Oración al Niño Jesús" },
+    { id: "villancicos", archivo: "villancicos", titulo: "Villancicos" }
   );
   return paginas;
 }
