@@ -72,3 +72,49 @@ footer .feliz { font-family: "Brush Script MT", "Segoe Script", cursive; font-si
 .comenzar:hover, .comenzar:focus-visible { background: var(--turquesa); outline: 3px solid var(--dorado); outline-offset: 2px; }
 
 .num { width: 76px; height: 76px; margin: 22px auto 26px; display: flex; align-items: center; justify-content: center; border-radius: 50%; background: var(--turquesa); color: #fff; font-size: 2.4rem; font-weight: 700; line-height: 1; box-shadow: 0 0 0 5px var(--crema), 0 0 0 8px var(--turquesa); }
+
+/* Código QR de la bienvenida */
+.qr { margin-top: 34px; }
+.qr img { display: block; width: 190px; height: 190px; margin: 0 auto 12px; padding: 10px; background: #fff; border-radius: 14px; }
+.portada .qr p { margin: 0; text-align: center; font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-size: .95rem; line-height: 1.4; color: var(--turquesa-claro); }
+.qr span { font-size: .8rem; opacity: .85; word-break: break-all; }
+
+/* Modo TV (pantallas grandes, a 3 metros): todo escala con la letra de html */
+html.tv { font-size: clamp(28px, 2.1vw, 90px); }
+html.tv body { line-height: 1.6; }
+html.tv *:focus-visible { outline: .16rem solid var(--dorado) !important; outline-offset: .15rem; }
+html.tv main { max-width: 60rem; padding: .4rem 4vw 3rem; }
+html.tv section { margin: 1.6rem 0 1.2rem; }
+html.tv section h2 { font-size: 1.7rem; margin-bottom: .6rem; }
+html.tv .etiqueta { font-size: .65rem; padding: .15rem 1rem; margin-bottom: .8rem; }
+html.tv .amen { font-size: 2.2rem; }
+html.tv .rezo { font-size: .7rem; }
+html.tv .estribillo { font-size: 1.5rem; }
+html.tv .num { width: 3.8rem; height: 3.8rem; font-size: 2.2rem; margin: 1rem auto 1.4rem; box-shadow: 0 0 0 .18rem var(--crema), 0 0 0 .3rem var(--turquesa); }
+html.tv .barra { padding: .5rem 3vw; gap: .6rem; }
+html.tv .barra button { min-width: 3rem; min-height: 2.4rem; font-size: .7rem; border-radius: .5rem; padding: 0 .7rem; }
+html.tv #indice { padding: .5rem 3vw 1rem; }
+html.tv #indice ol { max-width: 60rem; }
+html.tv #indice a { padding: .5rem .4rem; font-size: .85rem; }
+html.tv .grupo-titulo { font-size: .85rem; padding: .5rem .4rem .2rem; }
+html.tv .grupo-enlaces { gap: .5rem; }
+html.tv #indice .grupo-enlaces a { width: 2.2rem; height: 2.2rem; font-size: .8rem; }
+html.tv .pie-nav { padding: .5rem 3vw; gap: .8rem; }
+html.tv .pie-nav button { min-height: 3.2rem; padding: .3rem 1rem; border-radius: .6rem; }
+html.tv .pie-nav .flecha { font-size: .8rem; }
+html.tv .pie-nav .destino { display: block; font-size: .5rem; }
+html.tv #progreso { font-size: .65rem; }
+html.tv .portada { display: grid; grid-template-columns: 1fr auto; column-gap: 2.5rem; align-items: center; padding: 1.8rem 2.2rem; border-radius: 1rem; }
+html.tv .portada h1, html.tv .portada .linea, html.tv .portada #hoy, html.tv .portada .comenzar { grid-column: 1; }
+html.tv .portada .linea { margin: .8rem auto; }
+html.tv .portada .comenzar { justify-self: center; }
+html.tv .portada .qr { grid-column: 2; grid-row: 1 / span 4; margin: 0; }
+html.tv .portada h1 { font-size: 2.1rem; }
+html.tv .portada #hoy { font-size: .8rem; margin-bottom: 1.2rem; }
+html.tv .comenzar { font-size: .85rem; padding: .5rem 1.6rem; border-radius: .6rem; }
+html.tv .qr img { width: 7rem; height: 7rem; padding: .4rem; border-radius: .5rem; }
+html.tv .portada .qr p { font-size: .55rem; }
+html.tv .qr span { font-size: .5rem; }
+html.tv footer { padding: 1rem; }
+html.tv footer .feliz { font-size: 1.8rem; }
+html.tv .estribillo, html.tv section p { max-width: 100%; }
