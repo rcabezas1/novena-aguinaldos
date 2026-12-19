@@ -1,34 +1,45 @@
 /* Modo TV: letra grande y navegación con el control remoto.
-   - Se activa solo en televisores (o con ?tv=1) y se puede cambiar con el botón "Modo TV".
+   - Se activa solo según la pantalla (ancho >= 1600 px o televisor conocido); ?tv=1 / ?tv=0 para probar.
+   - Sin scroll: el texto va en dos columnas y la letra se ajusta para que todo se vea.
    - Flechas ← →: página anterior / siguiente. Enter (sin nada seleccionado): siguiente.
    - Con el índice abierto: las flechas mueven la selección, Enter abre, Atrás/Esc cierra. */
 
 function iniciarTV() {
   const html = document.documentElement;
-  const boton = document.getElementById("tv");
   const indice = document.getElementById("indice");
+  const pagina = document.getElementById("pagina");
   const params = new URLSearchParams(location.search);
-
-  let guardado = null;
-  try { guardado = localStorage.getItem("tv"); } catch (e) {}
   const esTelevisor = /Tizen|Web0S|WebOS|SMART-TV|SmartTV|AppleTV|Android TV|BRAVIA|HbbTV|CrKey|Roku|AFT[A-Z]/i.test(navigator.userAgent);
-  let activo;
-  if (params.get("tv") === "1") activo = true;
-  else if (params.get("tv") === "0") activo = false;
-  else if (guardado !== null) activo = guardado === "1";
-  else activo = esTelevisor || window.innerWidth >= 2400;
+
+  /* El modo TV depende solo de la pantalla: ancho de 1600 px o más, o un televisor conocido.
+     ?tv=1 y ?tv=0 sirven para probar. */
+  function debeSerTV() {
+    if (params.get("tv") === "1") return true;
+    if (params.get("tv") === "0") return false;
+    return esTelevisor || window.innerWidth >= 1600;
+  }
+
+  /* En modo TV no hay scroll: se reduce la letra hasta que todo el contenido quepa. */
+  function ajustar() {
+    html.style.removeProperty("--tvfs");
+    if (!html.classList.contains("tv")) return;
+    const main = document.querySelector("main");
+    let px = parseFloat(getComputedStyle(html).fontSize);
+    while (main.scrollHeight > main.clientHeight + 1 && px > 14) {
+      px -= 1;
+      html.style.setProperty("--tvfs", px + "px");
+    }
+  }
 
   function aplicar() {
-    html.classList.toggle("tv", activo);
-    boton.setAttribute("aria-pressed", String(activo));
-    boton.textContent = activo ? "📺 Modo normal" : "📺 Modo TV";
+    const tv = debeSerTV();
+    if (tv !== html.classList.contains("tv")) html.classList.toggle("tv", tv);
+    ajustar();
   }
-  boton.addEventListener("click", () => {
-    activo = !activo;
-    try { localStorage.setItem("tv", activo ? "1" : "0"); } catch (e) {}
-    aplicar();
-  });
   aplicar();
+  window.addEventListener("resize", aplicar);
+  new MutationObserver(ajustar).observe(pagina, { childList: true, subtree: true });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(ajustar);
 
   /* Al abrir el índice, la selección pasa al elemento actual para poder usar el control remoto. */
   document.getElementById("abrir-indice").addEventListener("click", () => {
