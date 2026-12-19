@@ -18,7 +18,7 @@ h1, h2, .etiqueta, .rezo, #hoy, .num { font-family: "Segoe UI", Roboto, Helvetic
 main { max-width: 42rem; margin: 0 auto; padding: 8px 20px 60px; }
 section { margin: 40px 0 28px; text-align: center; }
 section h2 { margin: 0 0 10px; color: var(--turquesa); font-size: clamp(1.6rem, 5.5vw, 2.3rem); text-transform: uppercase; letter-spacing: 2px; }
-.etiqueta { display: inline-block; background: var(--rojo); color: #fff; font-weight: 600; padding: 4px 22px; border-radius: 999px; font-size: .95rem; margin-bottom: 22px; }
+.etiqueta { display: inline-block; background: var(--rojo); color: #fff; font-weight: 600; padding: 4px 16px; border-radius: 999px; font-size: .85rem; line-height: 1.6; margin-bottom: 14px; }
 section p { margin: 0 0 1.2em; text-align: left; hyphens: none; }
 .gozo-texto, .proximamente { text-align: center; }
 .amen { font-family: "Brush Script MT", "Segoe Script", cursive; font-size: 2.6rem; color: var(--turquesa); margin: 8px 0 14px; line-height: 1.1; }
@@ -43,8 +43,8 @@ footer .feliz { font-family: "Brush Script MT", "Segoe Script", cursive; font-si
 #indice a:focus-visible { outline: 3px solid var(--turquesa); outline-offset: 2px; }
 .grupo-titulo { display: block; padding: 12px 6px 4px; font-weight: 600; }
 .grupo-enlaces { display: flex; flex-wrap: wrap; gap: 8px; padding: 4px 6px 14px; }
-.grupo-enlaces a { padding: 0; width: 44px; height: 44px; line-height: 40px; text-align: center; border: 2px solid var(--turquesa); border-radius: 50%; color: var(--turquesa); }
-.grupo-enlaces a[aria-current="page"] { background: var(--turquesa); color: #fff; }
+#indice .grupo-enlaces a { padding: 0; width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; line-height: 1; border: 2px solid var(--turquesa); border-radius: 50%; color: var(--turquesa); }
+#indice .grupo-enlaces a[aria-current="page"] { background: var(--turquesa); color: #fff; }
 
 .pie-nav { position: sticky; bottom: 0; z-index: 5; display: flex; align-items: stretch; justify-content: space-between; gap: 8px; padding: 10px 12px; background: var(--verde); color: var(--turquesa-claro); font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
 .pie-nav button { flex: 1 1 0; min-width: 0; min-height: 52px; display: flex; flex-direction: column; justify-content: center; gap: 2px; padding: 6px 10px; border: 2px solid var(--turquesa-claro); border-radius: 12px; background: transparent; color: #fff; font: inherit; cursor: pointer; }
@@ -71,4 +71,4 @@ footer .feliz { font-family: "Brush Script MT", "Segoe Script", cursive; font-si
 .comenzar { display: inline-block; padding: 14px 30px; border: 2px solid var(--turquesa-claro); border-radius: 12px; color: #fff; text-decoration: none; font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-weight: 700; font-size: 1.1rem; }
 .comenzar:hover, .comenzar:focus-visible { background: var(--turquesa); outline: 3px solid var(--dorado); outline-offset: 2px; }
 
-.num { width: 76px; height: 76px; margin: 0 auto 14px; display: flex; align-items: center; justify-content: center; border-radius: 50%; background: var(--turquesa); color: #fff; font-size: 2.4rem; font-weight: 700; line-height: 1; box-shadow: 0 0 0 5px var(--crema), 0 0 0 8px var(--turquesa); }
+.num { width: 76px; height: 76px; margin: 22px auto 26px; display: flex; align-items: center; justify-content: center; border-radius: 50%; background: var(--turquesa); color: #fff; font-size: 2.4rem; font-weight: 700; line-height: 1; box-shadow: 0 0 0 5px var(--crema), 0 0 0 8px var(--turquesa); }
