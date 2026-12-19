@@ -2,7 +2,7 @@
    y dirección (#/maria) para poder compartir o volver atrás con el navegador. */
 
 /* Subir este número al cambiar archivos, para que los navegadores no usen copias viejas. */
-const VERSION = "8";
+const VERSION = "9";
 const htmlEnCache = {};
 let PAGINAS = [];
 let HOY = 1;
