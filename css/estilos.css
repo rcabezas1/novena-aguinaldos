@@ -124,3 +124,7 @@ html.tv .comenzar { font-size: .6em; padding: .4em 1.4em; border-radius: .6em; }
 html.tv .qr img { width: 5em; height: 5em; padding: .25em; border-radius: .3em; margin-bottom: .3em; }
 html.tv .portada .qr p { font-size: .38em; }
 html.tv .qr span { font-size: .85em; }
+
+/* Boton "Villancicos con letra y acordes" sobre fondo claro: texto oscuro y legible. */
+.proximamente .comenzar { color: var(--verde); background: #fff; border-color: var(--turquesa); font-style: normal; }
+.proximamente .comenzar:hover, .proximamente .comenzar:focus-visible { background: var(--turquesa); color: #fff; }
