@@ -14,7 +14,7 @@
   if (getComputedStyle(barra).justifyContent !== "space-between") b.style.marginLeft = "auto";
 
   function pintar() {
-    b.textContent = activa() ? "\u2715 Salir de pantalla completa" : "\u26F6 Pantalla completa";
+    b.textContent = activa() ? "Salir de pantalla completa" : "Pantalla completa";
     b.setAttribute("aria-pressed", String(activa()));
   }
   b.addEventListener("click", () => {
