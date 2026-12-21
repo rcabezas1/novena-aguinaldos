@@ -135,3 +135,19 @@ html.tv .qr span { font-size: .85em; }
 .portada .acciones #pantalla-completa:hover, .portada .acciones #pantalla-completa:focus-visible { background: var(--turquesa); outline: 3px solid var(--dorado); outline-offset: 2px; }
 html.tv .portada .acciones { grid-column: 1; justify-self: center; gap: .6em; }
 html.tv .portada .acciones #pantalla-completa { font-size: .6em; padding: .4em 1.4em; border-radius: .6em; }
+
+/* Indice: tarjeta de cabecera (hero) con el icono del favicon y mas espacio arriba */
+#indice { padding-top: 28px; }
+.indice-hero { display: flex; align-items: center; gap: 18px; max-width: 42rem; margin: 0 auto 22px; padding: 18px 24px; border-radius: 18px; background: linear-gradient(135deg, var(--turquesa), #0a5c57); color: #fff; font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif; box-shadow: 0 8px 22px rgba(0, 0, 0, .18); }
+.indice-hero img { width: 72px; height: 72px; flex: none; filter: drop-shadow(0 3px 6px rgba(0, 0, 0, .3)); }
+.indice-hero strong { display: block; font-size: 1.5rem; line-height: 1.2; }
+.indice-hero span { display: block; margin-top: 4px; font-size: 1.05rem; opacity: .9; letter-spacing: .08em; text-transform: uppercase; }
+#indice a { font-size: 1.1rem; }
+html.tv #indice { padding: 3.5rem 5vw 2rem; }
+html.tv .indice-hero { max-width: 60rem; margin-bottom: 1.6rem; padding: 1.1rem 1.8rem; gap: 1.4rem; border-radius: 1rem; }
+html.tv .indice-hero img { width: 4.5rem; height: 4.5rem; }
+html.tv .indice-hero strong { font-size: 1.9rem; }
+html.tv .indice-hero span { font-size: 1.1rem; }
+html.tv #indice a { padding: .65rem .6rem; font-size: 1.25rem; }
+html.tv .grupo-titulo { font-size: 1.25rem; padding: .65rem .6rem .35rem; }
+html.tv #indice .grupo-enlaces a { width: 2.8rem; height: 2.8rem; font-size: 1.05rem; }
