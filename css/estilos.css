@@ -128,3 +128,10 @@ html.tv .qr span { font-size: .85em; }
 /* Boton "Villancicos con letra y acordes" sobre fondo claro: texto oscuro y legible. */
 .proximamente .comenzar { color: var(--verde); background: #fff; border-color: var(--turquesa); font-style: normal; }
 .proximamente .comenzar:hover, .proximamente .comenzar:focus-visible { background: var(--turquesa); color: #fff; }
+
+/* Boton de pantalla completa junto a "Comenzar" en la portada */
+.portada .acciones { display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; align-items: center; }
+.portada .acciones #pantalla-completa { padding: 14px 30px; border: 2px solid var(--turquesa-claro); border-radius: 12px; background: transparent; color: #fff; font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-weight: 700; font-size: 1.1rem; cursor: pointer; }
+.portada .acciones #pantalla-completa:hover, .portada .acciones #pantalla-completa:focus-visible { background: var(--turquesa); outline: 3px solid var(--dorado); outline-offset: 2px; }
+html.tv .portada .acciones { grid-column: 1; justify-self: center; gap: .6em; }
+html.tv .portada .acciones #pantalla-completa { font-size: .6em; padding: .4em 1.4em; border-radius: .6em; }
