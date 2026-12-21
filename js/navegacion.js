@@ -90,7 +90,8 @@ async function mostrar(i) {
     if (a.dataset.id === pagina.id) a.setAttribute("aria-current", "page");
     else a.removeAttribute("aria-current");
   });
-  document.title = `${pagina.titulo} · Novena de Aguinaldos`;
+  /* La bienvenida se llama solo "Novena de Aguinaldos" para que al guardarla en favoritos quede con ese nombre. */
+  document.title = pagina.id === "bienvenida" ? "Novena de Aguinaldos" : `${pagina.titulo} · Novena de Aguinaldos`;
   abrirIndice(false);
   window.scrollTo(0, 0);
 }
